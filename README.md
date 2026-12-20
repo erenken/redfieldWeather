@@ -50,7 +50,7 @@ The previous React application is removed. Git history retains the earlier imple
 
 ## Quick start
 
-For the full local stack, see the [Aspire setup guide](./apphost/README.md). It uses the Aspire Azure Storage NuGet integration to manage a local storage container; no standalone Azurite installation is needed. Podman and Functions Core Tools are required; the AppHost launch profile selects Podman:
+For the full local stack, see the [Aspire setup guide](./apphost/README.md). It uses the Aspire Azure Storage NuGet integration to manage a local storage container; no standalone Azurite installation is needed. WSLc and Functions Core Tools are required; the AppHost launch profile selects WSLc:
 
 ```powershell
 dotnet run --project apphost/RedfieldWeather.AppHost.csproj -p:WasmApplicationEnvironmentName=Aspire
