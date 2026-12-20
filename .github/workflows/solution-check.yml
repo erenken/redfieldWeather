@@ -1,0 +1,27 @@
+name: Validate solution
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apphost/**'
+      - 'api/**'
+      - 'rw-app/**'
+      - 'global.json'
+      - 'RedfieldWeather.slnx'
+      - '.github/workflows/solution-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore RedfieldWeather.slnx -p:NuGetAuditMode=all -warnaserror
+      - run: dotnet build RedfieldWeather.slnx -c Release --no-restore -warnaserror
