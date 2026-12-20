@@ -8,7 +8,7 @@ var storage = builder.AddAzureStorage("storage")
     .RunAsEmulator(emulator => emulator.WithDataVolume());
 var tables = storage.AddTables("weather-storage");
 
-var api = builder.AddAzureFunctionsProject<Projects.RedfieldWeather>("weather-api")
+var api = builder.AddAzureFunctionsProject("weather-api", "../api/src/RedfieldWeather/RedfieldWeather.csproj")
     .WithHostStorage(storage)
     .WithReference(tables)
     .WithEnvironment("ConnectionStrings__weatherStorage", tables.Resource.ConnectionStringExpression)
@@ -17,7 +17,7 @@ var api = builder.AddAzureFunctionsProject<Projects.RedfieldWeather>("weather-ap
     .WithEnvironment("WeatherLinkAPI__StationId", stationId)
     .WaitFor(storage);
 
-builder.AddProject<Projects.RedfieldWeather_App>("weather-app")
+builder.AddDotnetProject("weather-app", "../rw-app/RedfieldWeather.App.csproj")
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Aspire")
     .WithEndpoint("http", endpoint =>
     {
