@@ -1,6 +1,6 @@
 # Redfield Weather Aspire AppHost
 
-Local orchestration using **Aspire 13.6 / .NET 10**. The AppHost starts the Blazor WebAssembly development server, Azure Functions, and local Azure Storage through the Aspire Azure Storage NuGet integration. The integration runs an Azurite container automatically: there is no separate emulator installation or manual storage connection-string setup.
+Local orchestration using **Aspire 17.0.1 / .NET 10**. The AppHost starts the Blazor WebAssembly development server, Azure Functions, and local Azure Storage through the Aspire Azure Storage NuGet integration. The integration runs an Azurite container automatically: there is no separate emulator installation or manual storage connection-string setup.
 
 This is a development convenience, not a new production hosting architecture. Static Web Apps and the separate Function App still deploy using their existing workflows.
 
@@ -8,7 +8,7 @@ This is a development convenience, not a new production hosting architecture. St
 
 - Stable .NET 10 SDK.
 - Current Azure Functions Core Tools v4 (`func` available on PATH), supporting .NET 10 isolated workers.
-- Podman installed and its machine running (`podman machine start` if needed). The AppHost launch profile selects Podman using `ASPIRE_CONTAINER_RUNTIME=podman`. Image download needs internet access on first launch.
+- On Windows, run `wsl --update` and check that `wslc version` reports 3.0.4.0 or later. The launch profile sets `ASPIRE_CONTAINER_RUNTIME=wslc`. The first image download requires internet access.
 - WeatherLink API key/secret and station ID.
 - Free local ports 5000, 7071, 15888, 18889, and 18890. Storage container ports are allocated by Aspire.
 
@@ -53,7 +53,7 @@ Collectors still call the real WeatherLink service every five minutes. An empty 
 ## Troubleshooting
 
 - Missing `func`: install current Core Tools v4 and restart your terminal/editor so PATH updates.
-- Container failure: check `podman machine list` and `podman info`, start your existing Podman machine if stopped, and check image-pull connectivity. If running without the launch profile, set `ASPIRE_CONTAINER_RUNTIME=podman` explicitly.
+- For container failures, check `wslc version`, `wslc container list`, and image download connectivity. When launching without a profile, set `$env:ASPIRE_CONTAINER_RUNTIME = "wslc"` in PowerShell.
 - Missing parameter: set the two WeatherLink secrets with the exact parameter names above.
 - Port conflict: stop the conflicting app. If changing 5000/7071, update the SPA Aspire settings, project launch profiles, and backend CORS together.
 - WeatherLink errors: verify credentials and station ID in local user secrets.
