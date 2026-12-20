@@ -2,19 +2,13 @@ name: Validate solution
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'apphost/**'
-      - 'api/**'
-      - 'rw-app/**'
-      - 'global.json'
-      - 'RedfieldWeather.slnx'
-      - '.github/workflows/solution-check.yml'
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Build solution
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
