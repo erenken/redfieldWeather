@@ -1,6 +1,6 @@
 # Redfield Weather Aspire AppHost
 
-Local orchestration using **Aspire 17.0.1 / .NET 10**. The AppHost starts the Blazor WebAssembly development server, Azure Functions, and local Azure Storage through the Aspire Azure Storage NuGet integration. The integration runs an Azurite container automatically: there is no separate emulator installation or manual storage connection-string setup.
+Local orchestration using **Aspire 17.0.2 / .NET 10**. The AppHost starts the Blazor WebAssembly development server, Azure Functions, and local Azure Storage through the Aspire Azure Storage NuGet integration. The integration runs an Azurite container automatically: there is no separate emulator installation or manual storage connection-string setup.
 
 This is a development convenience, not a new production hosting architecture. Static Web Apps and the separate Function App still deploy using their existing workflows.
 
